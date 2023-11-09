@@ -272,8 +272,69 @@ list.clear()                            # 清空列表
 list.copy()                             # 拷贝列表
 ```
 ## 2.5 Dictionay
+### 2.5.1 字典介绍
 ```
+tinydict2 = { 'abc': 123, 98.6: 37 }
 
+（1） 支持不同类型的键值对， 键值对之间通过，进行分割
+
+（2） key不能重复，且key不能被更改
+
+（3） 不支持索引
+
+（4） 空子典的创建方式  
+
+      tinydict = {} 
+      
+      tinydict = dict()
+```
+### 2.5.2 字典的基本操作
+```
+(1) 访问字典
+tinydict = {'Name': 'Runoob', 'Age': 7, 'Class': 'First'}
+
+print("tinydict['Name']: ", tinydict['Name'])                  # 访问单个val
+
+print(tinydict)                                                # 访问整个tinydict
+
+(2) 修改字典--------增加或修改已有的键值对
+
+tinydict['Age'] = 8                                            # 更新 Age的val
+
+tinydict['School'] = "菜鸟教程"                                 # 新增键值对
+
+(3) 删除字典
+del tinydict['Name']                                           # 删除键值对按key 'Name'
+
+del tinydict                                                   # 删除字典对象
+
+tinydict.clear()                                               # 清空字典
+```
+### 2.5.3 字典的内置函数
+```
+len(tinydict)                                                  # 计算tinydict中的键值对
+
+str(tinydict)                                                  # 将dictionary转化为str
+
+type(tinydict)                                                 # 输出dictionary的类型  <class 'dict'>
+
+key in dict                                                    # 判断key是否在dict中
+
+dict.items()                                                   # 以列表返回一个视图对象 print ("Value : %s" %  tinydict.items())
+
+dict.keys()                                                    # dict中的所有key
+
+dict.values()                                                  # dict中的所有val
+
+dict.setdefault(key, default=None)                             # 和get()类似, 但如果键不存在于字典中，将会添加键并将值设为default
+
+dict.get(key, default=None)                                    # 返回指定键的值，如果键不在字典中返回 default 设置的默认值
+
+popitem()                                                      # 返回并删除字典中的最后一对键和值
+
+pop(key)                                                       # 删除字典 key（键）所对应的值，返回被删除的值
+
+dict.update(dict2)                                             # 把字典dict2的键/值对更新到dict里
 ```
 ## 2.6 Set
 ```
