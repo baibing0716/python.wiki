@@ -119,20 +119,161 @@ tup4 = (a,)                                     # 只有一个元素的元组后
 
       （3） （）可以省略但不建议
 
-      （4） 只有一个元素的元组后面必须要加上 ， 不然类型会被转义
+      （4） 元组只有一个元素的元组后面必须要加上 ， 不然类型会被转义
 ```
 ### 2.3.2 元组的增删查改
 ```
-(1)  增 
+（1） 访问元组-------------通过index
+
+tup1 = ('Google', 'Runoob', 1997, 2000)
+tup2 = (1, 2, 3, 4, 5, 6, 7 )
+ 
+print ("tup1[0]: ", tup1[0])                   # 输出 tup1[0]:  Google
+print ("tup2[1:5]: ", tup2[1:5])               # 输出 tup2[1:5]:  (2, 3, 4, 5)
+
+（2） 修改元组------------元组中的元素的值不允许修改，但可以对两个元组进行组合【元组的重组】
+
+tup1 = (12, 34.56)
+tup2 = ('abc', 'xyz')
+
+# tup1[0] = 100                                # 以下修改元组元素操作是非法的。
+ 
+tup3 = tup1 + tup2
+print (tup3)
+
+（3） 删除元组------------删除整个元组对象【元组的元素不允许删除】
+tup = ('Google', 'Runoob', 1997, 2000)
+ 
+print (tup)
+del tup
+print ("删除后的元组 tup : ")                
+print (tup)                                    # 报错
 ```
-### 2.3.2 元组的内置函数
+### 2.3.2 元组的基本操作
 ```
+（1） 计算元组的元素的个数  len((1, 2, 3, 4))    # 结果4
+
+（2） 元组的重组    a = (1, 2, 3)               # c = a + b  最终c为(1, 2, 3, 4, 5, 6)
+
+                   b = (4, 5, 6)
+
+（3） 复制         ('Hi',)*4                    # c = ('Hi',)*4 最终c为('Hi!', 'Hi!', 'Hi!', 'Hi!')
+
+
+（4） 判断某个元素是否存在 3 in (1, 2, 3)        # 返回True
+
+（5） 元组的迭代 
+for x in (1, 2, 3): 
+    print (x, end=" ")                         # 输出 1 2 3
+
+（6） 元组的截取
+tup = ('Google', 'Runoob', 'Taobao', 'Wiki', 'Weibo','Weixin')
+
+tup1 = tup[1:4]                                 # 输出('Runoob', 'Taobao', 'Wiki')
+
+tup2 = tup[1:]                                  # 输出('Runoob', 'Taobao', 'Wiki', 'Weibo', 'Weixin')
+
+tup3 = tup[-2]                                  # 输出Weibo
+```
+### 2.3.3 元组的内置函数
+```
+len(tup)
+
+min(tup)
+
+max(tup)
+
+将别的类型强转为tuple类型如 tuple(别的类型对象)
+
+list = ['Google', 'Taobao', 'Runoob', 'Baidu']
+tup  = tuple(list)
+print(type(tup))
 ```
 ## 2.4 List
+### 2.4.1 List的介绍
 ```
+list1 = ['Google', 'Runoob', 1997, 2000]
+
+（1） 支持不同类型
+
+（2） 支持索引 正向索引 0---》N  反向索引 -1---》-（N + 1）
+
+（3） 支持切片
+
+（4） 支持对list内部元素的更改
+```
+### 2.4.1 List的基本操作
+```
+list = ['Google', 'Runoob', "Zhihu", "Taobao", "Wiki"]
+
+#  查看列表 直接打印对象即可
+print(list)
+
+#  修改列表
+list[2] = 2001
+list.append('Baidu')
+print(list)                                               # ['Google', 'Runoob', 2001, 'Taobao', 'Wiki', 'Baidu']
+
+#  删除列表
+（1）删除列表单个元素     del list[3]
+
+（2）删除整个列表对象     del list
+```
+### 2.4.2 列表操作支持操作符
+```
+len([1, 2, 3, 4])                     # 求列表长度 res = 4
+
+[1, 2, 3] + [4, 5, 6]                 # 列表的组合 res = [1, 2, 3, 4, 5, 6]
+
+['Hi!'] * 4                           # 元素的复制 res = ['Hi!', 'Hi!', 'Hi!', 'Hi!']
+
+3 in [1, 2, 3]                        # 元素是否存在于列表中 返回True
+
+for x in [1, 2, 3]: print(x, end=" ") # 123 列表迭代
+
+a = [1, 2]
+b = [2, 3]
+c = [2, 3]
+print("operator.eq(a,b): ", operator.eq(a,b))
+print("operator.eq(c,b): ", operator.eq(c,b))      # operator模块 支持两个List之间的比较
+```
+### 2.4.2 列表的内置函数
+```
+--------------------------------------------------------------------------------------------------------
+len(list)                               # 列表长度
+
+max(list)
+
+min(list)
+
+list(别的类型对象)                       # 将别的类型强转为list类型如 list(别的类型对象)
+--------------------------------------------------------------------------------------------------------
+
+list.append(x)                          # 追加单个x 
+
+list.extend(seq)                        # 追加一个seq的列表（包含多个元素的列表）
+
+list.count(x)                           # 统计x在列表中出现的次数
+
+list.index(x)                           # 计算x在列表中Index
+
+list.insert(index, x)                   # 在列表index的位置插入x
+
+list.pop([index = -1])                  # 弹出列表中index位置的元素 默认是最后一个元素
+
+list.remove(元素)                        # 直接移除某个元素（第一个匹配的）
+
+list.reverse()                          # 反转列表元素
+
+list.sort( key=None, reverse=False)     # 对列表进行排序
+
+list.clear()                            # 清空列表
+
+list.copy()                             # 拷贝列表
 ```
 ## 2.5 Dictionay
 ```
+
 ```
 ## 2.6 Set
 ```
