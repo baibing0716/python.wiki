@@ -96,6 +96,12 @@ pip list                           # 列出安装的所有的三方模块
 
     total = ['item1', 'item2', 'item3',
             'item4', 'item5',]
+
+(5) 多个对象同时赋值
+
+    a = b = c = 1                            # type(变量名) 输出变量类型
+
+    a, b, c = 1, 2, "runoob"
 ```
 ## 2.2 python的输入输出
 ```
