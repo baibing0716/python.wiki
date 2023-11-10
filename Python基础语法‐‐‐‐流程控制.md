@@ -1,4 +1,4 @@
-# 一、条件控制御魂
+# 一、条件控制
 ## 1. if条件语句基本格式
 ```
 --------------------------------------------------------------------
@@ -78,4 +78,87 @@ def http_error(status):
 
 mystatus=400
 print(http_error(400))
+```
+# 二、循环语句
+## 2.1 while循环（Python不支持do while循环）
+```
+---------------------------------------
+while 判断条件(condition)：
+    执行语句(statements)……
+---------------------------------------
+while <expr>:
+    <statement(s)>
+else:
+    <additional_statement(s)>
+---------------------------------------
+n = 100 
+sum = 0
+counter = 1
+while counter <= n:
+    sum = sum + counter
+    counter += 1                               # Python不支持++
+ 
+print("1 到 %d 之和为: %d" % (n,sum))
+---------------------------------------
+count = 0
+while count < 5:
+   print (count, " 小于 5")
+   count = count + 1
+else:
+   print (count, " 大于或等于 5")
+---------------------------------------
+```
+## 2.2 for循环
+```
+---------------------------------------
+for <variable> in <sequence>:
+    <statements>
+else:
+    <statements>
+
+word = 'runoob'
+for letter in word:
+    print(letter)
+---------------------------------------
+for item in iterable:
+    # 循环主体
+else:
+    # 循环结束后执行的代码
+
+for x in range(6):
+  print(x)
+else:
+  print("Finally finished!")
+---------------------------------------
+（1）如果你需要遍历数字序列，可以使用内置 range() 函数。它会生成数列
+for i in range(5) :                                  
+    print(i)                          # 输出 01234
+
+（2） range() 指定区间的值
+for i in range(5, 9) :                                  
+    print(i)                          # 输出 5678
+
+(3)  range(起始，结束，步长)
+for i in range(0, 10, 3) :
+    print(i)                          # 输出 0 3 6 9
+
+(4)  range(len(a)) 函数结合以遍历一个序列的索引
+a = ['Google', 'Baidu', 'Runoob', 'Taobao', 'QQ']
+for i in range(len(a))
+    print(i, a[i])                    # 0 Google 1 Baidu 2 Runoob 3 Taobao 4 QQ
+
+(5) 使用 range() 函数来创建一个列表：
+list(range(5))                        # 输出 01234
+```
+## 2.3 pass语句
+```
+pass是空语句，是为了保持程序结构的完整性;       // TODO pass 不做任何事情，一般用做占位语句
+
+for letter in 'Runoob': 
+   if letter == 'o':
+      pass
+      print ('执行 pass 块')
+   print ('当前字母 :', letter)
+ 
+print ("Good bye!")
 ```
