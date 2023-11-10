@@ -162,3 +162,135 @@ for letter in 'Runoob':
  
 print ("Good bye!")
 ```
+# 三、推导式和Python自带的迭代器和生成器
+## 3.1 推导式
+```
+推导式的作用：从一个数据序列build另一个新的数据序列
+
+Python推导式支持的数据类型： List、Dictionary、Set、Tuple
+
+--------------------------------List推导式--------------------------------------
+[表达式 for 变量 in 列表] 
+
+[表达式 for 变量 in 列表 if 条件]
+
+names = ['Bob','Tom','alice','Jerry','Wendy','Smith']
+
+new_list = [i.upper() for i in names if len(i) > 3]               # 过滤掉长度 <= 3 的字符串列表，并将剩下的转换成大写字母
+
+print(new_list)                                                   # ['ALICE', 'JERRY', 'WENDY', 'SMITH']
+--------------------------------List推导式--------------------------------------
+
+--------------------------------Dict推导式--------------------------------------
+{key表达式 : val表达式 for 变量 in 集合}
+
+{key表达式 : val表达式 for 变量 in 集合 if 条件}
+
+listdemo = ['Google','Runoob', 'Taobao']
+
+new_dict = {key:len(key) for key in listdemo}                     # 以字符串作为key 以字符串len作为val构建新字典
+
+print(new_dict)                                                   # {'Google': 6, 'Runoob': 6, 'Taobao': 6}
+--------------------------------Dict推导式--------------------------------------
+
+---------------------------------set推导式--------------------------------------
+{表达式 for item in Sequence}
+
+{表达式 for item in Sequence if 条件}
+
+a = {x for x in 'abracadabra' if x not in 'abc'}                  # 判断不是 abc 的字母并输出
+
+print(a)                                                          # {'d', 'a'}
+---------------------------------set推导式--------------------------------------
+
+---------------------------------tup推导式--------------------------------------
+(表达式 for item in Sequence)
+
+(表达式 for item in Sequence if 条件)
+
+a = (x for x in range(1, 10))                                     # 生成一个包含数字 1~9 的元组, 此时a是一个生成器对象   
+
+b = tuple(a)                                                      # 将生成器器对象转化为一个元组
+
+print(b)                                                          # (1, 2, 3, 4, 5, 6, 7, 8, 9)
+---------------------------------tup推导式--------------------------------------
+```
+## 3.2 迭代器
+```
+迭代器作用： 是访问集合元素的一种方式，迭代器是一个可以记住遍历位置的对象（只能向前，不能后退）
+
+迭代器的方法： iter() 和 next()
+
+支持迭代器的类型： String、List、Tuple对象（不可变的数据类型）
+
+--------------------------------------------------------------------------------
+
+list = [1, 2, 3, 4]
+
+it = iter(list)                                                   # 创建迭代器对象    print(next(it))    输出迭代器的下一个元素
+
+for x in it                                      
+    print(x, end="")                                              # 1234
+--------------------------------------------------------------------------------
+class MyNumbers:
+  def __iter__(self):                                             # Python 的构造函数为 __init__(), 它会在对象初始化的时候执行
+    self.a = 1                                                    # __iter__() 方法返回一个特殊的迭代器对象
+    return self                                                   # 这个迭代器对象实现了 __next__() 方法并通过 StopIteration 异常标识迭代的完成
+ 
+  def __next__(self):                                             # __next__() 方法（Python 2 里是 next()）会返回下一个迭代器对象
+    x = self.a
+    self.a += 1
+    return x
+ 
+myclass = MyNumbers()                                            # 构建对象
+myiter = iter(myclass)                                           # 创建对象迭代器
+
+print(next(myiter))                                              # 1  
+print(next(myiter))                                              # 2
+--------------------------------------------------------------------------------
+class MyNumbers:
+  def __iter__(self):
+    self.a = 1
+    return self
+ 
+  def __next__(self):
+    if self.a <= 20:
+      x = self.a
+      self.a += 1
+      return x
+    else:
+      raise StopIteration                                        # StopIteration 异常用于标识迭代的完成，防止出现无限循环的情况 
+myclass = MyNumbers()                                            # 在 __next__() 方法中我们可以设置在完成指定循环次数后触发 StopIteration 异常来结束迭代
+myiter = iter(myclass)
+ 
+for x in myiter:
+  print(x)
+```
+## 3.3 生成器函数------使用了yield的函数被称为生成器函数
+```
+生成器函数： 是一种特殊的函数，可以在迭代过程中逐步产生值，而不是一次性返回所有结果
+
+生成器函数返回值： 返回迭代器的函数，只能用于迭代操作（生成器就是一个迭代器）
+
+解释： 当在生成器函数中使用 yield 语句时，函数的执行将会暂停，并将 yield 后面的表达式作为当前迭代的值返回
+
+然后，每次调用生成器的 next() 方法或使用 for 循环进行迭代时，函数会从上次暂停的地方继续执行，直到再次遇到 yield 语句
+
+这样，生成器函数可以逐步产生值，而不需要一次性计算并返回所有结果； 调用一个生成器函数，返回的是一个迭代器对象。
+
+def countdown(n):
+    while n > 0:
+        yield n
+        n -= 1
+# 创建生成器对象
+generator = countdown(5)
+
+# 通过迭代生成器获取值
+print(next(generator))  # 输出: 5
+print(next(generator))  # 输出: 4
+print(next(generator))  # 输出: 3
+
+# 使用 for 循环迭代生成器
+for value in generator:
+    print(value)  # 输出: 2 1
+```
