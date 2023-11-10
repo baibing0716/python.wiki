@@ -337,5 +337,82 @@ pop(key)                                                       # 删除字典 ke
 dict.update(dict2)                                             # 把字典dict2的键/值对更新到dict里
 ```
 ## 2.6 Set
+### 2.6.1 集合的并集、交集、差集、对称差、子集
 ```
+namelist1={'alia','sanb','lige'}
+
+namelist2={'alia','bobu'}
+
+（1） 并集 |
+
+print(namelist1 | namelist2)                         #{'alia', 'sanb', 'bobu', 'lige'}  两个set加起来去重
+
+print(namelist1.union(namelist2))                    #{'alia', 'sanb', 'bobu', 'lige'}
+
+（2） 交集 &
+
+print(namelist1&namelist2)                           #{'alia'}  两个set都有的
+
+print(namelist1.intersection(namelist2))             #{'alia'}
+
+（3） 差集 -
+
+print(namelist1 - namelist2)                         #{'sanb', 'lige'} set1中独有的
+
+print(namelist1.difference(namelist2))               #{'sanb', 'lige'}
+
+（4） 对称差集 ^ 
+
+print(namelist1 ^ namelist2)                        #{'sanb', 'bobu', 'lige'} set1中独有 + set2中独有的
+
+print(namelist1.symmetric_difference(namelist2))    #{'sanb', 'bobu', 'lige'}
+
+（5） 子集  <
+
+str1 = set("hello")
+
+str2 = set("he")
+
+print(str2 < str1)                                  #True
+
+print(str2.issubset(str1))                          #True
+```
+### 2.6.2 集合的基本操作
+```
+集合创建的方式 （1） param = {val1, val2, ...}         (2) param = set([1, 3, 5, 7])
+
+集合的空集表示方式 set() 而非 {}， {}表示空dictionary
+
+集合是【无序的】【不重复的】元素序列
+
+------------------------------------------------
+# 添加元素
+
+thisset = set(("Google", "Runoob", "Taobao"))
+
+thisset.add("Facebook")                                # s.add(元素)        集合添加单个元素
+
+thisset.update({1, 3})                                 # s.update(setseq)   集合添加多个元素
+
+thisset.update([2, 4], [5, 6])                         # s.update(setseq)   集合添加多个元素update方法支持参数类型可以是列表、集合、元组、字典等
+------------------------------------------------
+# 删除元素
+
+thisset.remove("Taobao")                               # 从thisset中移除Taobao这个元素， 若Taobao不存在，则报error
+
+thisset.discard("Taobao")                              # 从thisset中移除Taobao这个元素， 若Taobao不存在，不会报错
+
+thisset.pop()                                          # 从thisset中随机移除某个元素
+------------------------------------------------
+# 查看元素
+print(thisset)                                         # 直接打印该set集合即可
+------------------------------------------------
+```
+### 2.6.3 集合的常见API
+```
+len(thisset)
+
+thisset.clear()
+
+x in thisset
 ```
