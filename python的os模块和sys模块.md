@@ -51,3 +51,53 @@ for root, dirs, files in os.walk(".", topdown=False):
 ----------------------------------------------------------------------------------------------------------------
 ```
 # 二、 sys模块
+```
+sys.arg                                                      # 获取命令行参数列表【第一个元素是程序本身】 sys.arg[1] 表示输入的一个参数
+
+sys.exit(n)                                                  # 退出Python程序，exit(0)表示正常退出，当参数非0时，会引发一个SystemExit异常，可以在程序中捕获异常
+
+sys.version()                                                # 获取当前Python解释器版本
+
+sys.copyright()                                              # 获取当前Python的版权信息
+
+sys.modules                                                  # 以dictionary的方式返回Python环境中导入的模块
+
+sys.builtin_moudle_names                                     # 返回一个列表，包含所有已经编译到Python解释器里的模块
+
+sys.platform                                                 # 返回OS的平台名称
+
+sys.getwindowsversion()                                      # 返回windows系统信息
+
+sys.implementation                                           # 当前Python解释器是哪一种 CPython、JPython等中的一个
+
+sys.getdefaultencoding()                                     # 获取系统当前编码，默认为utf-8
+
+sys.setdefaultencoding()                                     # 设置系统当前编码
+
+sys.getfilesystemencoding()                                  # 获取文件系统的编码方式
+
+sys.stdin、sys.stdout、sys.stderr                            # 输入、输出、错误相关
+
+sys.exc_info()                                               # 返回异常信息三元组
+
+-----------------------------------系统限制值------------------------------------
+sys.maxsize                                                  # int的最大值
+
+sys.path                                                     # 返回模块的搜索路径，初始化使用PYTHON的环境变量
+
+sys.flags                                                    # 命令行标识状态信息列表
+
+sys.getrecursionlimit()                                      # 返回Python最大递归深度，默认1000
+
+sys.getrefcountobject()                                      # 返回对象的引用数量
+
+sys.getsizeof(object, default)                               # 返回对象的大小
+-----------------------------------系统限制值------------------------------------
+-----------------------------------线程属性值------------------------------------
+sys.thread_info                                              # 当前线程信息
+
+sys.getswitchinterval()                                      # 返回线程切换时间   默认 0.005s
+
+sys.setswitchinterval(interval)                              # 设置线程切换时间间隔 单位s
+-----------------------------------线程属性值------------------------------------
+```
