@@ -6,7 +6,9 @@ os.getcwd()                                                   # 获取当前的�
 
 os.chdir("新路径")                                            # 切换当前的工作目录到新路径
 
-os.pardir()                                                  # 获取当前目录的上一级目录
+os.curdir                                                    # 获取当前目录 .
+
+os.pardir()                                                  # 获取当前目录的上一级目录 ..
 
 os.listdir("./tmp/home/monthly/")                            # 查看指定文件夹下【文件或文件夹列表】不包括. 和 .. 
 
@@ -22,7 +24,13 @@ os.rename(src, dst)                                          # 【重命名文�
 
 os.renames(old, new)                                         # 【递归重命名目录或文件】 os.renames("aa1.txt","newdir/aanew.txt")
 
-os.replace(src, dst, *, src_dir_fd=None, dst_dir_fd=None)    # 【重命名文件或目录】 通常用法
+os.listdir("./tmp/home/monthly/")                            # 获取指定目录下文件夹和文件
+
+os.path.lexists("./tmp/home/monthly/")                       # 判断目录是否存在
+
+os.path.isdir("./tmp/home/monthly/")                         # 判断是否为目录
+
+os.path.isabs("./tmp/home/monthly/")                         # 判断是否为绝对路径
 
 （2） 文件设置
 ----------------------------------------------------------------------------------------------------------------
@@ -49,6 +57,29 @@ for root, dirs, files in os.walk(".", topdown=False):
     for name in dirs:
         print(os.path.join(root, name))
 ----------------------------------------------------------------------------------------------------------------
+
+（3）路径操作
+name = os.path.join('mypath','csvfolder','3.csv')            # 拼接路径和文件名  mypath\csvfolder\3.csv
+
+os.path.split("./tmp/home/monthly/1.txt")                    # 分割路径和文件名 分割后 ('/tmp/home/monthly', '1.txt')
+
+os.path.basename("./tmp/home/monthly/1.txt")                 # 路径名
+
+os.path.abspath("./tmp/home/monthly/1.txt")                  # 获取绝对路径 True False
+
+os.path.splitext("./tmp/home/monthly/1.txt")                 # 分离文件拓展名 分割后(('/tmp/home/monthly/1', '.txt'))
+
+(3) 环境变量操作
+
+os.envior                                                    # 返回值为包含所有环境变量的dictionary
+
+os.envior.get(key[, default)                                 # 获取指定环境变量的值
+
+os.envior.set(key[, default)                                 # 设置指定环境变量的值，若key不存在，则会自动添加
+
+(4) 调用shell命令
+
+os.system(cmd)                                               # 调用Shell的cmd
 ```
 # 二、 sys模块
 ```
