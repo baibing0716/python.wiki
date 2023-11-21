@@ -6,7 +6,7 @@ os.getcwd()                                                   # 获取当前的�
 
 os.chdir("新路径")                                            # 切换当前的工作目录到新路径
 
-os.curdir                                                    # 获取当前目录 .
+os.curdir()                                                  # 获取当前目录 .
 
 os.pardir()                                                  # 获取当前目录的上一级目录 ..
 
@@ -31,6 +31,8 @@ os.path.lexists("./tmp/home/monthly/")                       # 判断目录是�
 os.path.isdir("./tmp/home/monthly/")                         # 判断是否为目录
 
 os.path.isabs("./tmp/home/monthly/")                         # 判断是否为绝对路径
+
+os.stat('path/filename')                                     # 获取文件/目录信息
 
 （2） 文件设置
 ----------------------------------------------------------------------------------------------------------------
@@ -80,6 +82,17 @@ os.envior.set(key[, default)                                 # 设置指定环�
 (4) 调用shell命令
 
 os.system(cmd)                                               # 调用Shell的cmd
+
+os.popen(cmd).read()                                         # 调用Shell的cmd并保存执行结果
+
+(5) 系统特定符合
+os.sep                                                        # 查系统特定的路径分隔符,win下为"\\"; Linux下为"/"
+
+os.name                                                       # 查看字符串指示当前使用平台.win->'nt'; Linux->'posix'
+
+os.linesep                                                    # 查看平台使用的行终止符,win下为"\t\n"; Linux下为"\n"
+
+ps.pathsep                                                    # 查看当前,用于分割文件路径的字符串
 ```
 # 二、 sys模块
 ```
@@ -131,4 +144,22 @@ sys.getswitchinterval()                                      # 返回线程切�
 
 sys.setswitchinterval(interval)                              # 设置线程切换时间间隔 单位s
 -----------------------------------线程属性值------------------------------------
+```
+# 三、实现进度条的范例
+```
+import sys
+import time
+ 
+def view_bar(num,total):
+    rate = num / total
+    rate_num = int(rate * 100)
+    r = '\r%s%d%%' % (">"*num,rate_num)
+    sys.stdout.write(r)
+    sys.stdout.flush()
+ 
+if __name__ == '__main__':
+ 
+    for i in range(0, 100):
+        time.sleep(0.1)
+        view_bar(i, 100)
 ```
