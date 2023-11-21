@@ -212,3 +212,81 @@ if __name__ == '__main__':
 
 这是隐藏对Process（）内部调用的源，使用if name == ‘main’:，这个if语句中的语句将不会在导入时被调用
 ```
+# 二、类似Process实现多进程的模块
+## 2.1 多进程的调度方式
+```
+os.popen           os模块调度shell命令
+
+subprocess.call    subprocess模块调度进程
+
+subprocess.run     subprocess模块调度进程 
+
+subprocess.popen   subprocess模块调度shell命令
+```
+## 2.2 上述方式的示例
+```
+##########os.popen的方式##########
+
+>>> import os
+>>>
+>>> temp=os.popen("ls -lh")
+>>> temp
+<open file 'ls -lh', mode 'r' at 0x7fd1d09b35d0>
+>>> temp.read()
+'total 4.0K\n-rw-------. 1 root root 1.2K Dec 20 01:53 anaconda-ks.cfg\n'
+
+##########subprocess.call的方式##########
+>>> import subprocess
+>>>
+>>> ret = subprocess.call(["ls","-lh"],shell=False)
+>>> print(ret)
+0
+>>> ret = subprocess.call("ls -l", shell=True)
+>>> print(ret)
+0
+
+##########subprocess.run的方式###########
+>>> import subprocess
+>>> 
+>>> subprocess.run(["ls", "-l"])
+total 56
+-rw-rw-r-- 1 tomcat tomcat    61  8月 11 23:27 a.py
+CompletedProcess(args=['ls', '-l'], returncode=0)
+>>> 
+>>> subprocess.run(["ls", "-l", "/dev/null"], stdout=subprocess.PIPE)
+CompletedProcess(args=['ls', '-l', '/dev/null'], returncode=0, stdout=b'crw-rw-rw- 1 root root 1, 3  8\xe6\x9c\x88 11 09:27 /dev/null\n')
+
+#########subprocess.popen的方式###########
+>>> import subprocess
+>>> 
+>>> p = subprocess.Popen("ls -lh",shell=True,stdout=subprocess.PIPE)
+>>> print(p.stdout.read())
+```
+## 2.3 对subprocess模块执行cmd本身结果检查 和 cmd返回的输出进行检查
+```
+(1) 对cmd执行是否成功进行检查 
+# 使用call()执行命令: 接下来通过使用subprocess.call()执行一个命令,返回状态码,shell=False,第一个参数必须是列表,shell=True,第一个参数就直接输入命令即可.
+
+>>> import subprocess
+>>>
+>>> ret = subprocess.call(["ls","-lh"],shell=False)
+>>> print(ret)
+0
+>>> ret = subprocess.call("ls -l", shell=True)
+>>> print(ret)
+0
+
+(2) 对cmd执行成功后的返回值进行检查
+# 使用check_call()检查命令: 执行命令,如果执行状态码是0,则返回0,否则抛异常.
+
+>>> import subprocess
+>>>
+>>> ret = subprocess.check_call(["ls", "-l"],shell=False)
+>>> ret = subprocess.check_call("exit 1",shell=True)
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "/usr/lib64/python2.7/subprocess.py", line 542, in check_call
+    raise CalledProcessError(retcode, cmd)
+subprocess.CalledProcessError: Command 'exit 1' returned non-zero exit status 1
+
+```
