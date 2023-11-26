@@ -45,6 +45,7 @@ int main(int argc, char* argv[])
 
 ```
 ## 1.2 C++调用Python脚本文件中方法(有参)
+```
 #include<Python.h> 
 #include <iostream>
 using namespace std;
@@ -74,7 +75,7 @@ int main()
     // 如果AdditionFc中只有一个参数时，写1就可以了
     PyObject* pArgs = PyTuple_New(2);
  
-    // 0：第一个参数，传入 int 类型的值 2
+    // 0：第一个参数，传入 int 类型的值 2   i表示int s 表示string f 表示float。。。
     PyTuple_SetItem(pArgs, 0, Py_BuildValue("i", 2)); 
     // 1：第二个参数，传入 int 类型的值 4
     PyTuple_SetItem(pArgs, 1, Py_BuildValue("i", 4)); 
@@ -86,12 +87,12 @@ int main()
     int nResult;
     // i表示转换成int型变量。
     // 在这里，最需要注意的是：PyArg_Parse的最后一个参数，必须加上“&”符号
-    PyArg_Parse(pReturn, "i", &nResult);
+    PyArg_Parse(pReturn, "i", &nResult);                                     # 对返回值进行解析 并保存到nResult到中
     cout << "return result is " << nResult << endl;
     
     //8、结束python接口初始化
     Py_Finalize();
-}```
+}
 ```
 ## 1.3 C++直接调用Python脚本文件(直接调用Python脚本文件)
 ```
