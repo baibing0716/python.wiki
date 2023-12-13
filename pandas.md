@@ -4,6 +4,7 @@
 Traceback (most recent call last):
   File "D:/baibing/work/Learning/Python/dataAnalysisi/panadsLearning/pandas.py", line 2, in <module>
     import pandas as pd
+(2) pycharm对函数提示按住ctrl，鼠标移动到函数上可显示函数提示
 ```
 # 一、pandas库介绍
 ## 1.1 pandas核心数据结构
