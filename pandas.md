@@ -141,3 +141,21 @@ mydf2 = pd.DataFrame(df2)
 （9）lookup()
 ---------------------------------------DataFrame访问------------------------------
 ```
+# 二、数据处理
+## 2.1 数据处理分类
+```
+（1） 数据清洗------空值去除(isna/isnull/notma/notnull、fillna、dropna)、重复值去除(duplicate、drop_duplicates)、删除(drop)、替换(replace)
+
+（2） 数值运算------通函数、广播机制、字符串向量化、时间类型向量化
+
+（3） map -------字典、函数
+
+     apply-------对series逐元素转化、对dataframe逐series转化
+
+     applymap----对dataframe逐元素转换
+
+（4） pipe--------流水线函数处理
+
+（5） 合并与拼接---concat、merge、join、append
+
+```
