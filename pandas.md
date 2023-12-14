@@ -5,6 +5,12 @@ Traceback (most recent call last):
   File "D:/baibing/work/Learning/Python/dataAnalysisi/panadsLearning/pandas.py", line 2, in <module>
     import pandas as pd
 (2) pycharm对函数提示按住ctrl，鼠标移动到函数上可显示函数提示
+
+(3) pandas与numpy区别： （a）numpy的index仅支持数字，pandas同时支持数字索引和标签索引
+
+                       （b）numpy主要用于number类型，内部集成大量矩阵模块（矩阵运算、线性代数、fft、生成随机数、支持灵活广播机制）
+
+                       （c）pandas主要用于数据处理与分析，支持数据读写、数值计算、数据处理和数据可视化、支持广播机制
 ```
 # 一、pandas库介绍
 ## 1.1 pandas核心数据结构
@@ -79,16 +85,27 @@ dtype: float64
 ## 1.3 DataFrame
 ```
 ---------------------------------------DataFrame属性------------------------------
-（1） 查看每一列的数据类型
-      df.types
-（2） 查看索引
-      df.index
-（3） 查看列名
-      df.column
-（4） 查看数据
-      df.values
-（5） 查看DataFrame统计信息
-      df.describe()
+（1） df.types            列数据类型
+
+（2） df.ndim             数据维度
+
+（3） df.shape            形状
+
+（4） df.size             元素个数
+
+（5） df.T                转置结果
+
+（6） df.keys()           keys      
+
+（7） df.items()          键值对
+
+（8） df.index            行标签
+
+（9） df.column           列标签
+
+（10）df.values           数据
+
+（11）df.describe()       描述
 ---------------------------------------DataFrame属性------------------------------
 ---------------------------------------DataFrame创建------------------------------
 (1)  一维的np.array、list、dict或Series
@@ -104,4 +121,23 @@ df2 = {'Name': ['George', 'Ann', 'Tino', 'Charles', 'Phil'],
 mydf1 = pd.DataFrame(df1)
 mydf2 = pd.DataFrame(df2)
 ---------------------------------------DataFrame创建------------------------------
+---------------------------------------DataFrame访问------------------------------
+（1）索引
+
+（2）切片
+
+（3）loc/iloc                                        # loc按标签值访问、iloc按数字索引访问 【都支持单值访问或切片查询】
+
+（4）at/iat                                          # 单值访问 单标签访问
+
+（5）isin/notin
+
+（6）where()
+
+（7）query()
+
+（8）get()
+
+（9）lookup()
+---------------------------------------DataFrame访问------------------------------
 ```
