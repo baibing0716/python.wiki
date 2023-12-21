@@ -18,7 +18,7 @@ Traceback (most recent call last):
 import numpy as np
 import pandas as pd
 
-(1) Series: 一维数组； 与numpy的arrary相比，Series可以设置index（与List、np.array共同点： 都可以存储不同数据类型）
+(1) Series: 一维数组； 与np.arary相比，Series可以设置自定义index（与List、np.array共同点： 都可以存储不同数据类型）
 
 (2) Time-Series: 以时间为索引的Series（index = 时间）
 
@@ -31,11 +31,12 @@ import pandas as pd
 coutries = ['USA', 'Nigera', 'Finance', 'Ghanna']
 mydata = [100, 200, 300, 400]
 
-pd.Series(mydata, coutries)                    # pd.Series(['USA', 'Nigera', 'Finance', 'Ghanna'], [100, 200, 300, 400])    # 后边的List是index
-
+pd.Series(data=mydata, key=coutries)                    # pd.Series(['USA', 'Nigera', 'Finance', 'Ghanna'], [100, 200, 300, 400])    # 后边的List是index
+                          
+                                                        # 可以简写为pd.Series(mydata, coutries)
 （2） 根据python基础类型Dictionary创建Series
 mydict = {'b': 1, 'a': 0, 'c': 2}
-pd.Series(mydict)
+pd.Series(data=mydict)
 
 （3） 根据numpy ndarray创建Series
 np_arr = np.arrary(mydata)                     # 以List对象mydata作为参数 创建np.arrary
@@ -47,7 +48,72 @@ pd.Series(5., index=['a', 'b', 'c', 'd', 'e'])
 ---------------------------------------Series访问------------------------------
 s1 = pd.Series(['USA', 'Nigera', 'Finance', 'Ghanna'], [100, 200, 300, 400])
 
-s2[100]                                        # 表示"USA"
+索引方法：
+     （1） 显示索引： 使用自定义key作为index，推荐使用 .loc[]     【闭区间】
+
+     （2） 隐式索引： 使用int作为Index，      推荐使用 .iloc[]    【闭区间】
+================================================================================================
+从numpy.array的索引访问引出pd.Series的索引方法
+arr = np.array([85, 59, 6, 5, 17])
+
+arr[0]                                     访问单个元素
+
+arr[[0,0,1,1]]                             使用list的方式访问 或者重新生成新的np.array
+
+arr[[True, True, False, False, True]]      使用bool_list的方式访问 或者重新生成新的np.array
+
+得pd.Series的访问方式完全兼容numpy.array
+s = pd.Series(data=arr, key=["tom", "jerry", "jack", "sherry", "mk"]);
+
+s[0]                                       输出 85
+
+s[[0,0,1,1]]                               输出 tom 85
+                                                tom 85
+                                                jerry 59
+                                                jerry 59
+
+s[[True, True, False, False, True]]        输出 tom 85
+                                                jerry 59
+                                                mk 17
+
+****************************************************************
+pd.Series特有访问
+s["tom"]                                   通过key
+
+s["tom", "jerry"]                          通过key list
+
+s["tom", "jerry", "tom", "jerry"]          通过重复key list
+
+s.loc["tom"]                               同上 显示索引（key）访问 
+
+s.loc["tom", "jerry"]                      同上
+
+s.loc["tom", "jerry", "tom", "jerry"]      同上
+
+s.iloc[0]                                  iloc只支持int 隐式索引
+
+s.iloc[[0,0,1,1]]  
+
+s_bool = pd.Series([True, True, False, False, True])
+n_bool = np.array([True, True, False, False, True])
+l_bool = np.array([True, True, False, False, True])
+
+s[s_bool]                                 XXXXXX   用pd.Series方法构造的s_bool访问 pd.Series的时候，要注意【索引对齐】，索引内容必须要求一致
+s[n_bool]                                 OK
+s[l_bool]                                 OK
+
+解决方式：用Series的构建的bool_list访问Series必须指定key
+s_bool = pd.Series([True, True, False, False, True], key=["tom", "jerry", "jack", "sherry", "mk"])
+****************************************************************
+================================================================================================
+切片方法：
+（1） 数组切片   s[1:3]                            # 【数字切片是 [ )】
+  
+（2） 字典切片   s["jerry":"sherry"]               # 【字符串切片区间 []】
+
+（3） loc切片    s.loc["jerry":"sherry"]           # 同(2)一样 区间
+
+（4） iloc切片   s.iloc[1:3]                       # 同(1)一样 区间 
 ---------------------------------------Series访问------------------------------
 ---------------------------------------Series运算------------------------------
 支持的算法运算： + - * /
