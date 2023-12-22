@@ -20,6 +20,8 @@ import pandas as pd
 
 (1) Series: 一维数组； 与np.arary相比，Series可以设置自定义index（与List、np.array共同点： 都可以存储不同数据类型）
 
+            Series可以看成是一个定长的有序的字典
+
 (2) Time-Series: 以时间为索引的Series（index = 时间）
 
 (3) DataFrame: 二维的表格数据结构
@@ -115,6 +117,46 @@ s_bool = pd.Series([True, True, False, False, True], key=["tom", "jerry", "jack"
 
 （4） iloc切片   s.iloc[1:3]                       # 同(1)一样 区间 
 ---------------------------------------Series访问------------------------------
+---------------------------------------Series属性------------------------------
+s = pd.Series(data=[150, 150, 150, 300], key=["语文", "数学", "英语", "理综"])
+
+s.shape          #输出 (4,) 表示一维的 shape输出类型是元组
+
+s.size           #输出 4 
+
+s.index          #输出Index(["语文", "数学", "英语", "理综"], dtype='object') 本质其实是np.array
+
+s.name           # 通常构造series对象时指定，表示的是列的属性  如：s = pd.Series(data=[150, 150, 150, 300], name="成绩")
+
+s.values         #输出array([150, 150, 150, 300], dtype=int64)  本质其实是np.array
+
+s.head()         # 不写数字 默认显示前5行 s.head(2) 显示前2行  本质其实是Series的切片操作 应用：查看数据结构
+
+s.tail()         # 不写数字 默认显示尾5行 s.tail(2) 显示后2行  本质其实是Series的切片操作 应用：查看数据内容
+
+s.sort_values()  # 默认升序 按值排序  属性ascending=True 升序   ascending=False 降序
+
+s.sort_index()   # 默认升序 按key排序 属性ascending=True 升序   ascending=False 降序
+
+s.value_counts() # 统计每个值出现的次数
+============================空值============================
+dic = {
+    "name": "tom",
+    "address": "北京"
+}
+s = pd.Series(data=dic, key=["name", "address", "email"])
+
+输出s
+name    tom
+address 北京
+email   NaN                           # NaN(空值)
+
+空值处理函数：
+（1） s.isnull()                     # series对象中是否存在空值, 返回bool_list;        结合s.isnull().any() 查看大数据集下是否有空值
+
+（2） s.notnull()                    # series对象是否全都不为空，返回bool_list;        结合s.notnull().all()查看大数据集下是否有空值
+============================空值============================ 
+---------------------------------------Series属性------------------------------
 ---------------------------------------Series运算------------------------------
 支持的算法运算： + - * /
 s1 = pd.Series([1, 2, 3, 4], ['London', 'HongKong', 'Lagos', 'Humbi'])
