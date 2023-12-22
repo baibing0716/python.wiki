@@ -239,8 +239,27 @@ df2 = {'Name': ['George', 'Ann', 'Tino', 'Charles', 'Phil'],
        'Age': [40, 24, 31, 21, 37],
        'year': [2012, 2012, 2013, 2014, 2014]
       }
-mydf1 = pd.DataFrame(df1)
-mydf2 = pd.DataFrame(df2)
+
+mydf1 = pd.DataFrame(df1, index=list("ABC"))                                                                  # index 行索引 列索引： Name Age Nationality
+
+mydf2 = pd.DataFrame(df2, index=list("ABCDE"))                                                                # index 行索引 列索引： Name Age year
+
+mydf3 = pd.DataFrame(data=np.random.randint(0,100, size(3,5)), index=list("abc"), column=list("ABCDE"))       # index 行索引 column列索引
+
+mydf4 = pd.read_csv()                                                                                         # 读csv文件保存成dataframe
+
+mydf5 = pd.read_table()                                                                                       # 读普通文件保存成dataframe
+
+=================================================================================
+# header     设置那几行作为行标签  默认第一行 0
+# index_col  设置那几行作为列标签  默认第一行 0
+# sheet_name 设置读取哪个工作表 （1）可以设置sheet_name (2) 可以设置index sheet的起始index=0
+# mydf6.to_excel("新文件名") 将mydf6保存成新的excel文件
+
+mydf6 = pd.read_excel("路径文件名", header=0, index_col=0, sheet_name="名字")                                 
+=================================================================================
+s = pd.Series(data=np.random.randint(0,100, size=5), index='abcde', name='Python')                            # s.shape 输出 (5,)
+df7 = pd.DataFrame(data=s)                                                                                    # df7.shape 输出(5,1)
 ---------------------------------------DataFrame创建------------------------------
 ---------------------------------------DataFrame访问------------------------------
 （1）索引
