@@ -158,6 +158,14 @@ email   NaN                           # NaN(空值)
 ============================空值============================ 
 ---------------------------------------Series属性------------------------------
 ---------------------------------------Series运算------------------------------
+(a) 适用所有numpy.array的两种运算机制  （I）聚合运算  （II）广播机制  
+
+(b) Series和Series运算本质其实遵守了广播机制
+
+    numpy 和 Series直接运算是XXXXXX,  需要将numpy转化为Series即可
+
+(c) Series 和 Series运算 | Series 和 数字直接运算 | Series的聚合运算
+
 支持的算法运算： + - * /
 s1 = pd.Series([1, 2, 3, 4], ['London', 'HongKong', 'Lagos', 'Humbi'])
 s2 = pd.Series([1, 3, 6, 4], ['London', 'Accra', 'Lagos', 'Delhi'])
@@ -188,6 +196,11 @@ Lagos    18.0
 London   1.0
 Humbi    Nan
 dtype: float64
+
+s1.add(s2, fill_value=0);              # s1 + s2之后空值用0填充
+s1.sub(s2, fill_value=0);              # s1 - s2之后空值用0填充
+s1.mul(s2, fill_value=0);              # s1 * s2之后空值用0填充
+s1.div(s2, fill_value=0);              # s1 / s2之后空值用0填充
 ---------------------------------------Series运算------------------------------
 ```
 ## 1.3 DataFrame
