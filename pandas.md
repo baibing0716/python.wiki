@@ -309,6 +309,42 @@ c  52  23  71  70   72
 
 （8）lookup()
 ---------------------------------------DataFrame访问------------------------------
+---------------------------------------DataFrame运算------------------------------
+（1） dataframe与 数字运算        广播
+
+     dataframe与 List运算        广播运算  沿着行的方向会用已有的数据填充 进行各个数字相加
+
+     dataframe与 numpy.array运算 广播运算  沿着行的方向会用已有的数据填充 进行各个数字相加
+
+     dataframe与 Series运算      默认沿着列的方向相加（****详见示例） axis = 0 行索引对齐  axis = 1 列索引对齐
+  
+     dataframe与 dataframe运算   必须满足索引对齐
+
+(2)  dataframe的聚合运算
+
+     df.mean(axis='columns')            # 默认是按列求 每列均值      df.mean(axis=0) 
+
+     df.mean(axis='index')              # 求每行的均值               df.mean(axis=1) 
+
+示例：
+s1 = pd.Series(data=[1,2,3,4], index=["a","b","c","d"])
+df = pd.DataFrame(data=np.random.randint(0, 10, size=(4,4)), index=["a","b","c","d"], columns=["A", "B", "C","D"])
+
+df + s1  结果如下：
+    A   B   C   D   a   b   c   d
+a NaN NaN NaN NaN NaN NaN NaN NaN
+b NaN NaN NaN NaN NaN NaN NaN NaN
+c NaN NaN NaN NaN NaN NaN NaN NaN
+d NaN NaN NaN NaN NaN NaN NaN NaN
+
+df.add(s1, axis = 0) 结果如下：           df.add(s1, axis = 1) 结果同上 
+
+    A   B   C   D
+a   8   4  10   9
+b   9  11   2   2
+c  10   9  12  12
+d   8   8   7   5                  
+---------------------------------------DataFrame运算------------------------------
 ```
 # 二、数据处理
 ## 2.1 数据处理分类
