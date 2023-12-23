@@ -366,3 +366,41 @@ d   8   8   7   5
 （5） 合并与拼接---concat、merge、join、append
 
 ```
+## 2.2 空置的处理
+```
+Python的空值 None         type(None)       类型 NoneType 对象类型
+
+Pandas的空值 Nan(显示符)  type(np.nan)     类型 float        
+
+（1）Pandas的Nan不能参与运算，Nan仅仅是一个展示符号，表达空值使用的是np.nan
+
+（2）np.nan和任何数运算的结果都是nan
+
+（3）Pandas会将Python的None优化为np.none
+------------------------------------------------------------------------------
+isnull()            判断dataframe中是否存在nan     
+
+  df.isnull().any()         查看哪些列存在空值
+
+  df.isnull().any(axis=1)   查看哪些行存在空值
+
+notnull()           判断dataframe中全部都不是nan
+
+  df.notnull().all()        查看哪些列存在空值  (上面的逆向操作)
+
+  df.notnull().all(axis=1)  查看哪些列存在空值  (上面的逆向操作)
+
+dropna()           按行删除空值
+
+  df.dropna(axis=1, how="all") axis 空值删除的方向 how 什么情况下删除  all 整行全为空删除  any 有一个Nan就删除整行          
+
+fillna()
+  df.fillna(value=20)               按固定值填充np.nan
+  
+  df.fillna(value=df.mean())        按每列的均值填充np.nan
+  
+  df.fillna(axis=1, method="ffill") 按已有值在列方向上填充np.ffill      
+
+                                    method方法： backfill、bfill 向后填充   pad、ffill 向前填充
+------------------------------------------------------------------------------
+```
