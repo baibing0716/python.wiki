@@ -139,6 +139,8 @@ s.sort_values()  # 默认升序 按值排序  属性ascending=True 升序   asce
 s.sort_index()   # 默认升序 按key排序 属性ascending=True 升序   ascending=False 降序
 
 s.value_counts() # 统计每个值出现的次数
+
+s.unique()       # 对Series去重
 ============================空值============================
 dic = {
     "name": "tom",
