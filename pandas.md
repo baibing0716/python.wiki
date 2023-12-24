@@ -449,3 +449,155 @@ df = pd.DataFrame(data = data, index = index, columns=columns)
 李四
         期末      34          12        1
 ```
+## 2.4 多层级索引、切片的访问
+```
+Series访问方式：
+
+res1 = df['Python']
+
+res2 = res1.loc[('期中', '张三')]          # 输出61
+
+res3 = res1.loc["期中"]                    # 输出 张三 61       先将2级索引变成1级索引
+                                                  李四 76
+--------------------------
+切片格式
+pd.loc[index1:index2]
+
+res1.loc[('期中', '张三'):('期末', '张三')]  # index1 = ('期中', '张三')    index2 = ('期末', '张三')     行切片
+
+res1.loc[[('期中', '张三'),('期末', '张三')]] # index1、index2同上                                        列切片 List访问多个值
+--------------------------
+DataFrame的访问方式
+（1）直接访问
+index = ('期中', '张三')
+column = 'java'
+df.loc[index, column] = 100
+（2）列切片
+column = ['Python', 'Java']                # 取Python 和 Java的两列数据与行级索引无关
+df[column] 
+
+df.loc[:, "Python":"Java"]                 # 直接使用【】索引是列索引，切片是行切片 所以切前两列 必须保证行全部存在
+
+（3）行切片
+df.loc["期中"]
+
+index1 = ("期中", "李四")
+index2 = ("期末", "张三")
+
+df.loc[[index1, index2]]                   # 列举多行
+
+df.loc[index1:index2]                      # 行切片
+
+建议采用隐式索引访问多层级Dataframe （原因：隐式索引不受多层级索引的影响）
+df.iloc[1:]  表示切片
+df.iloc[0,2] 直接表示一个某一个元素
+
+总结： （1）多层级索引表达方式： 由字符串----->Tuple
+ 
+       （2）隐式索引的访问方式不受多层级索引的影响 iloc方式
+```
+## 2.5 多层级索引的变形
+```
+stack:   使用level值为多少，哪一个就disappear, 出现在【列索引消失】-->【行索引】
+unstack: 使用level值为多少，哪一个就disappear, 出现在【行索引消失】-->【列索引】
+                                                                 df.unstack(level=-1, dropna=True)         # level默认值-1 (从里--->外 -1 -2 ...)
+                 Python      Java       C                        Python      Java       C 
+        期中      61          37        51                     期中  期末   期中  期末  期中  期末    
+张三                                                   张三    61     26    37   85     51    26
+        期末      26          85        26             李四    76     34    87   12     47    1
+
+        期中      76          87        47                       df.unstack(level=-2, dropna=True)          #  level取值-2
+李四                                                             Python      Java        C 
+        期末      34          12        1                     张三  李四    张三  李四   张三  李四
+                                                       期中    61    76     37    85    51    26
+                                                       期末    26    34     87    12    47     1
+
+```
+## 2.6 pandas的汇总操作
+```
+(1) 级联操作【两表之间的操作，表结构相似，如第一、二季度表合并】 pd.concat 和 pd.append 
+
+(2) 合并操作【两表之间的操作，表内容有关联关系，表结构一般不同】 pd.merge 和 pd.join
+
+--------------------------------------级联操作-------------------------------------------
+numpy级联： 级联的维度上的形状必须要保持一致;     np.concatenate()
+
+pandas级联： （a）以索引对齐方式进行级联，与索引的顺序没有关系，更符合实际业务需要;   （b）级联的维度上形状不同也可以进行两表连接;
+
+pd.concat()  参数：     objs 级联对象          可以为List或tuple
+                   
+                        axis 级联方向          axis = 0 默认横向级联
+            
+                        join 取值：            outer 外连接 保留【两表所有字段 缺失的字段值补Nan】  inner 内连接 【只保留两个表公共字段】
+                                                                      
+                        join_axes=None         只保留固定字段  pd.concat((df1, df2), join_axes=[pd.Index(["D", "E"])])   注意内部构造索引的方式
+
+                                               左连接：pd.concat((df1, df2), join_axes=[df1.columns])
+
+                                               右连接：pd.concat((df1, df2), join_axes=[df2.columns])
+
+                        ignore_index=False    是否忽略原始索引         原始索引没有意义True表示忽略
+
+                        keys                  设置多级索引方式，保留原始索引
+
+# 即使表的索引不对齐级联时也会自动对齐
+df1 = pd.DataFrame(data=np.random.randint(0, 100, size=(3,3)), columns=["python", "java", "php"], index=list("ABC"))  
+df2 = pd.DataFrame(data=np.random.randint(0, 100, size=(4,3)), columns=["python", "java", "php"], index=list("DFHK"))
+
+   python  java  php          python  java  php
+A   20      34   25       D      99    51   80
+B   3       82   57       F      46    36   18
+C   94      51   62       H      87    64   86
+                          K       4    85   16
+
+pd.concat(objs=(df1, df2))            # 默认就是横向级联
+------------------------------------------
+   python  java  php
+A      20    34   25
+B       3    82   57
+C      94    51   62
+D      99    51   80
+F      46    36   18
+H      87    64   86
+K       4    85   16
+------------------------------------------
+pd.concat(objs=(df1, df2), axis=1)    # 纵向级联
+------------------------------------------
+   python  java   php  python  java   php
+A    20.0  34.0  25.0     NaN   NaN   NaN
+B     3.0  82.0  57.0     NaN   NaN   NaN
+C    94.0  51.0  62.0     NaN   NaN   NaN
+D     NaN   NaN   NaN    99.0  51.0  80.0
+F     NaN   NaN   NaN    46.0  36.0  18.0
+H     NaN   NaN   NaN    87.0  64.0  86.0
+K     NaN   NaN   NaN     4.0  85.0  16.0
+------------------------------------------
+
+columns = ["成本", "费用", "利润"]
+order1 = pd.DataFrame(data=np.random.randint(0, 100, size=(2,3)), columns=columns)
+order2 = pd.DataFrame(data=np.random.randint(0, 100, size=(3,3)), columns=columns)
+pd.concat(objs=[order1, order2], ignore_index=True)
+
+ignore_index=False结果              ignore_index=True结果                  # 忽略原始索引没有意义，避免索引重复，使索引有序
+ 成本  费用  利润                      成本  费用  利润
+0  40   36    10                    0  48    51   52
+1  91   65    85                    1  75    47   69
+0  46   70    70                    2  67    74   1
+1  83   62    78                    3  87    73   41
+2  97   28    13                    4  60    77   11 
+
+pd.concat(objs=[order1, order2], axis=1, keys=["第一季度", "第二季度"])    # 设置二级索引    res.mean() 可以取得第一、二季度的成本、费用、利润的对比值
+       第一季度                第二季度        
+     成本    费用    利润   成本  费用  利润
+0   87.0    91.0     62.0   79    9    71
+1   62.0    41.0     18.0   36    63   25
+2   NaN     NaN      NaN    2     6    38
+
+df1.append(df2, ignore_index=False, verify_integrity=False);               # append方式只能支持的是横向级联
+--------------------------------------级联操作-------------------------------------------
+```
+## 2.7 pandas的合并操作
+```
+合并操作：只跟列有关，两张表之间内容相同的列进行合并
+相关关系： 一对一  一对多  多对多（内容上有对应关系）
+```
