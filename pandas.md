@@ -596,8 +596,34 @@ pd.concat(objs=[order1, order2], axis=1, keys=["第一季度", "第二季度"]) 
 df1.append(df2, ignore_index=False, verify_integrity=False);               # append方式只能支持的是横向级联
 --------------------------------------级联操作-------------------------------------------
 ```
-## 2.7 pandas的合并操作
+## 2.7 pandas的合并操作merge---只支持两张表合并
 ```
-合并操作：只跟列有关，两张表之间内容相同的列进行合并
+合并操作：只跟列有关，两张表之间内容相同的列进行合并 (并非列字段名一致)
+
 相关关系： 一对一  一对多  多对多（内容上有对应关系）
+
+merge参数： （a） on="列名"     【关联行使用的列】         left_on:      right_on:
+
+            （b） how="enum"   【left、right、outer、inner、cross】 左连接、右连接、外连接、内连接、全连接
+
+            （c） indicator=True / indicator="新列名" 
+ 
+-----------------------------------------------------------------------------------------------------------------------------------------
+     table1                            table2                        table3                                    table4
+     手机型号    参考价格            手机型号     重量            经销商    发货地区    手机型号          发货地区    手机型号     价格     
+0    WinPhone    2500          0    WinPhone    0.50        0   dancer    bj         IPhone      0     bj          IPhone      7000
+1    IPhone      7500          1    IPhone      0.40        1   lucy      bj         Andriod     1     bj          Andriod     2300
+2    Andriod     4000          2    Andriod     0.45        2   tom       gz         IPhone      2     gz          WinPhone    3600
+                               3    other       0.60        3   jack      sz         WinPhone    3     gz          IPhone      7800
+                                                            4   petter    gz         Andriod     4     gz          Andriod     2800
+                                                                                                 5     sz          IPhone      7400
+                                                                                                 6     sz          WinPhone    3900
+----------------------------------------------------------------------------------------------------------------------------------------
+
+(1) 一对一合并 pd.merge(table1, table2);
+
+     手机型号    参考价格    重量
+0    WinPhone    2500       0.50
+1    IPhone      7500       0.40
+2    Andriod     4000       0.45
 ```
