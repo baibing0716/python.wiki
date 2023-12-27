@@ -602,28 +602,67 @@ df1.append(df2, ignore_index=False, verify_integrity=False);               # app
 
 相关关系： 一对一  一对多  多对多（内容上有对应关系）
 
-merge参数： （a） on="列名"     【关联行使用的列】         left_on:      right_on:
+merge参数： （a） on="列名"     显示指定【使用的列】进行合并
 
-            （b） how="enum"   【left、right、outer、inner、cross】 左连接、右连接、外连接、内连接、全连接
+            （b） how="enum"   【left、right、outer、inner、cross】 左连接、右连接、外连接、内连接、全连接    【默认是内连接 保留两个表相同内容交集】
 
             （c） indicator=True / indicator="新列名" 
  
+            （d）合并两表时，内容匹配但字段名不匹配，显示指定left_on="左表要合并的字段名"   right_on="右表要合并的字段名"
+
+                 res = pd.merge(tablem, tablen, left_on="型号", right_on="手机型号")
+                                
+                 res.drop(lables=[0])                                           # 删除行 默认删除行 
+
+                 res.drop(lables=["型号"], axis=1, inplace=True)                # 删除列 并修改raw data
 -----------------------------------------------------------------------------------------------------------------------------------------
      table1                            table2                        table3                                    table4
      手机型号    参考价格            手机型号     重量            经销商    发货地区    手机型号          发货地区    手机型号     价格     
 0    WinPhone    2500          0    WinPhone    0.50        0   dancer    bj         IPhone      0     bj          IPhone      7000
-1    IPhone      7500          1    IPhone      0.40        1   lucy      bj         Andriod     1     bj          Andriod     2300
-2    Andriod     4000          2    Andriod     0.45        2   tom       gz         IPhone      2     gz          WinPhone    3600
-                               3    other       0.60        3   jack      sz         WinPhone    3     gz          IPhone      7800
-                                                            4   petter    gz         Andriod     4     gz          Andriod     2800
-                                                                                                 5     sz          IPhone      7400
-                                                                                                 6     sz          WinPhone    3900
+1    IPhone      7500          1    IPhone      0.40        1   lucy      bj         Andriod     1     bj          WinPhone    2300
+2    Andriod     4000          2    Andriod     0.45        2   tom       gz         IPhone      2     bj          Andriod     3600
+                               3    other       0.60        3   petter    sz         WinPhone    3     gz          IPhone      7600
+                                                            4   merry     gz         Andriod     4     gz          WinPhone    2800
+                                                                                                 5     gz          Andriod     4200
+                                                                                                 6     sz          IPhone      7400
+                                                                                                 7     sz          WinPhone    2750
+                                                                                                 8     sz          Andriod     3900
 ----------------------------------------------------------------------------------------------------------------------------------------
 
-(1) 一对一合并 pd.merge(table1, table2);
+(1) 一对一合并 pd.merge(table1, table2);              【除手机型号外 table1剩余1列 table2也剩余1列】
 
-     手机型号    参考价格    重量
+     手机型号    参考价格    重量              
 0    WinPhone    2500       0.50
 1    IPhone      7500       0.40
 2    Andriod     4000       0.45
+
+(2) 一对多合并 pd.merge(table1, table3)               【除手机型号 table1剩余1列 table3剩余多列】
+     手机型号    参考价格    经销商      发货地区
+0    WinPhone    2500       petter      sz     
+1    IPhone      7500       dancer      bj
+2    IPhone      7500       tom         gz
+3    Andriod     4000       lucy        bj
+4    Andriod     4000       merry       gz
+
+(3) 多对多合并 pd.merge(table3, table4)                【table3 VS table4 除发货地区、手机型号，仍有剩余的字段】
+     经销商      发货地区    手机型号    价格
+0    dancer      bj         IPhone      7500 
+1    lucy        bj         Andriod     3600      
+2    tom         gz         IPhone      7600       
+3    petter      sz         WinPhone    2750       
+4    merry       gz         Andriod     4200       
+#############################
+merge规则： （a） 默认把列字段相同的列作为合并的依据，具体还要看内容是否对应   （b）如果有多列字段名称相同，会同时参考多列进行合并
+#############################
+(4) 显示指定某列作为合并
+pd.merge(table3, table4, on="手机型号")               # 只指定手机型号这一列作为合并依据
+
+pd.merge(table3, table4, on=["手机型号", "发货地区"])  # 指定手机型号、发货地区作为合并依据（默认情况）
+
+(5) 合并后保留所有数据
+pd.merge(table1, table2, how="outer")
+
+(6) 合并多个列名冲突时
+pd.merge(table3, table4, on="手机型号", suffixes=["_下半年", "_上半年"])    # 由于t3、t4的合并时 手机型号被指定为合并依据，则【发货地区】为列名冲突
+                                                                           # 【发货地区】对此列加以后缀辨别
 ```
